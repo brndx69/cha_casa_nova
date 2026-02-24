@@ -1,0 +1,176 @@
+
+
+    <!DOCTYPE html>
+<html lang="pt-br">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Chá de Casa Nova</title>
+
+<style>
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background: linear-gradient(135deg, #0b7a3d, #242424);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    color: white;
+}
+
+.card {
+    background: rgba(255,255,255,0.1);
+    backdrop-filter: blur(10px);
+    padding: 30px;
+    border-radius: 20px;
+    text-align: center;
+    width: 380px;
+}
+
+button {
+    margin-top: 10px;
+    padding: 8px 15px;
+    border: none;
+    border-radius: 20px;
+    background: #ff6b81;
+    color: white;
+    cursor: pointer;
+}
+
+button:disabled {
+    background: gray;
+    cursor: not-allowed;
+}
+
+.lista {
+    margin-top: 15px;
+    text-align: left;
+}
+
+.item {
+    background: rgba(255,255,255,0.1);
+    padding: 10px;
+    border-radius: 10px;
+    margin-bottom: 10px;
+}
+
+.link {
+    color: #ffd;
+    font-size: 14px;
+    display: block;
+    margin-top: 5px;
+}
+</style>
+</head>
+
+<body>
+
+<div class="card">
+    <h2>🏠 Chá de Casa Nova</h2>
+    <p>Escolha um presente para nos ajudar ❤️</p>
+
+    <div class="lista">
+
+        <div class="item">
+            🧶 Suporte organizador
+            <a class="link" href="https://shopee.com.br/search?keyword=suporte%20organizador" target="_blank">Ver na Shopee</a>
+            <button onclick="escolher(this, 'suporte organizador')">Escolher</button>
+        </div>
+        
+        <div class="item">
+            🧶 Tapete de banheiro
+            <a class="link" href="https://shopee.com.br/search?keyword=tapete%20de%20banheiro" target="_blank">Ver na Shopee</a>
+            <button onclick="escolher(this, 'tapete de banheiro')">Escolher</button>
+        </div>
+
+        <div class="item">
+            🍴 Porta talheres
+            <a class="link" href="https://shopee.com.br/search?keyword=porta%20talheres" target="_blank">Ver na Shopee</a>
+            <button onclick="escolher(this, 'porta talheres')">Escolher</button>
+        </div>
+
+    </div>
+</div>
+
+<div id="modal" style="display:none; position:fixed; inset:0; background:rgba(0,0,0,0.6); justify-content:center; align-items:center;">
+    
+    <div style="background:white; color:black; padding:20px; border-radius:15px; width:300px; text-align:center;">
+        <h3>Confirmar Presente</h3>
+        <input id="nomeInput" type="text" placeholder="Digite seu nome" 
+               style="width:100%; padding:8px; margin-top:10px; border-radius:8px; border:1px solid #ccc;">
+        
+        <div style="margin-top:15px;">
+            <button onclick="confirmar()" style="background:#28a745;">Confirmar</button>
+            <button onclick="fecharModal()" style="background:#dc3545;">Cancelar</button>
+        </div>
+    </div>
+
+</div>
+
+<script>
+
+    let itemSelecionado = null;
+    
+    window.onload = function() {
+        let itens = ['suporte organizador','tapete de banheiro','porta talheres'];
+    
+        itens.forEach(function(item){
+            let nome = localStorage.getItem(item);
+            if(nome){
+                bloquear(item, nome);
+            }
+        });
+    }
+    
+    function escolher(botao, item) {
+        itemSelecionado = item;
+        document.getElementById("modal").style.display = "flex";
+    }
+    
+    function fecharModal() {
+        document.getElementById("modal").style.display = "none";
+        document.getElementById("nomeInput").value = "";
+    }
+    
+    function confirmar() {
+        let nome = document.getElementById("nomeInput").value;
+    
+        if(nome.trim() === ""){
+            alert("Digite seu nome!");
+            return;
+        }
+    
+        localStorage.setItem(itemSelecionado, nome);
+        bloquear(itemSelecionado, nome);
+        fecharModal();
+    }
+    
+    function bloquear(item, nome) {
+        let botoes = document.querySelectorAll("button");
+    
+        botoes.forEach(function(botao){
+            if(botao.getAttribute("onclick") && botao.getAttribute("onclick").includes(item)){
+                botao.innerText = "Indisponível";
+                botao.disabled = true;
+    
+                let info = document.createElement("div");
+                info.style.fontSize = "14px";
+                info.style.marginTop = "5px";
+                info.innerText = "Escolhido por: " + nome;
+    
+                botao.parentElement.appendChild(info);
+            }
+        });
+    }
+    
+    </script>
+
+</body>
+</html>
+
+
+    
+    
+</body>
+</html>
